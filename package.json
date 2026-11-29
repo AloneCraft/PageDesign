@@ -1,0 +1,31 @@
+{
+	"name": "@alonecraft/page-design",
+	"version": "0.1.0",
+	"description": "AloneCraft のページのデザイン(考え方、色と形の値、テーマ、操作できる図の共通部分)",
+	"private": true,
+	"type": "module",
+	"repository": "github:AloneCraft/PageDesign",
+	"exports": {
+		"./tokens.json": "./tokens/tokens.json",
+		"./tokens.css": "./tokens/tokens.css",
+		"./themes/docs.css": "./themes/docs.css",
+		"./themes/site.css": "./themes/site.css",
+		"./interactive/base.css": "./interactive/base.css",
+		"./interactive/frame.js": "./interactive/frame.js"
+	},
+	"files": [
+		"tokens",
+		"themes",
+		"interactive",
+		"PRINCIPLES.md",
+		"CHANGELOG.md"
+	],
+	"scripts": {
+		"build": "node scripts/build-tokens.mjs",
+		"check": "node scripts/check.mjs",
+		"test": "node --test scripts/test.mjs"
+	},
+	"engines": {
+		"node": ">=20"
+	}
+}

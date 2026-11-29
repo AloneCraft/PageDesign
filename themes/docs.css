@@ -1,0 +1,83 @@
+/* 文書(Starlight)用のテーマ。
+   元にした実物: AloneCraft.github.io の src/styles/starlight.css と src/styles/omni-docs.css
+   (後者は Omni の Documentation/Tools/Site/src/styles/docs.css と同じ中身)。
+   色と形の値は tokens/tokens.css から取る。明るい表示と暗い表示は、Starlight の切替(data-theme)に従う。 */
+
+@import '../tokens/tokens.css';
+
+:root {
+	--sl-color-accent-low: var(--ac-docs-dark-accent-low);
+	--sl-color-accent: var(--ac-docs-dark-accent);
+	--sl-color-accent-high: var(--ac-docs-dark-accent-high);
+	--sl-color-white: var(--ac-docs-dark-white);
+	--sl-color-gray-1: var(--ac-docs-dark-gray-1);
+	--sl-color-gray-2: var(--ac-docs-dark-gray-2);
+	--sl-color-gray-3: var(--ac-docs-dark-gray-3);
+	--sl-color-gray-4: var(--ac-docs-dark-gray-4);
+	--sl-color-gray-5: var(--ac-docs-dark-gray-5);
+	--sl-color-gray-6: var(--ac-docs-dark-gray-6);
+	--sl-color-black: var(--ac-docs-dark-black);
+	--sl-font: var(--ac-font-sans);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: var(--ac-docs-light-accent-low);
+	--sl-color-accent: var(--ac-docs-light-accent);
+	--sl-color-accent-high: var(--ac-docs-light-accent-high);
+	--sl-color-white: var(--ac-docs-light-white);
+	--sl-color-gray-1: var(--ac-docs-light-gray-1);
+	--sl-color-gray-2: var(--ac-docs-light-gray-2);
+	--sl-color-gray-3: var(--ac-docs-light-gray-3);
+	--sl-color-gray-4: var(--ac-docs-light-gray-4);
+	--sl-color-gray-5: var(--ac-docs-light-gray-5);
+	--sl-color-gray-6: var(--ac-docs-light-gray-6);
+	--sl-color-gray-7: var(--ac-docs-light-gray-7);
+	--sl-color-black: var(--ac-docs-light-black);
+}
+
+/* パンくず(いまいる場所) */
+.omni-breadcrumb {
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+	margin-bottom: 0.5rem;
+}
+
+.omni-breadcrumb a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.omni-breadcrumb a:hover {
+	color: var(--sl-color-accent-high);
+	text-decoration: underline;
+}
+
+/* 操作できる図の枠 */
+.sl-markdown-content iframe.omni-interactive {
+	width: 100%;
+	/* 高さは、図のほうが中身に合わせて決める。読み込むまでの仮の高さ。 */
+	min-height: var(--ac-docs-frame-min-height);
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: var(--ac-docs-radius-figure);
+	background: var(--ac-docs-light-figure-ground);
+}
+
+/* 図(SVG)は、暗い表示でも読めるように白い地を敷く */
+.sl-markdown-content img[src$='.svg'] {
+	background: var(--ac-docs-light-figure-ground);
+	border-radius: var(--ac-docs-radius-figure);
+	padding: 0.5rem;
+}
+
+/* 幅の広い表は横へ送れるようにする */
+.sl-markdown-content table {
+	display: block;
+	overflow-x: auto;
+}
+
+/* 数式がはみ出すときは横へ送る */
+.sl-markdown-content .katex-display {
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding: 0.25rem 0;
+}

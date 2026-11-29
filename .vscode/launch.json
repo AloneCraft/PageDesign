@@ -1,0 +1,39 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "トークンを作る(build-tokens)",
+			"type": "node",
+			"request": "launch",
+			"program": "${workspaceFolder}/scripts/build-tokens.mjs",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal"
+		},
+		{
+			"name": "検査する(check)",
+			"type": "node",
+			"request": "launch",
+			"program": "${workspaceFolder}/scripts/check.mjs",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal"
+		},
+		{
+			"name": "試験する(test)",
+			"type": "node",
+			"request": "launch",
+			"runtimeArgs": ["--test"],
+			"program": "${workspaceFolder}/scripts/test.mjs",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal"
+		},
+		{
+			"name": "公開中のページと比べる(compare live)",
+			"type": "node",
+			"request": "launch",
+			"program": "${workspaceFolder}/scripts/compare.mjs",
+			"args": ["live", "https://alonecraft.com/ja/omni/docs/user-guide/fog/", "https://alonecraft.com/", "https://alonecraft.com/Omni/"],
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal"
+		}
+	]
+}

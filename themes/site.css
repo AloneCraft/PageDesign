@@ -1,0 +1,234 @@
+/* ブランドページ(AloneCraft のトップ、製品紹介、サポート)用のテーマ。
+   元にした実物: AloneCraft.github.io の src/styles/site.css。
+   色と形の値は tokens/tokens.css から取る。
+   明るい表示と暗い表示は、利用者の機器の設定(prefers-color-scheme)に従う。 */
+
+@import '../tokens/tokens.css';
+
+:root {
+	--font-sans: var(--ac-font-sans);
+	--font-mono: var(--ac-font-mono);
+
+	/* 中立(AloneCraft のトップ): 明るい既定 */
+	--bg: var(--ac-site-light-bg);
+	--surface: var(--ac-site-light-surface);
+	--border: var(--ac-site-light-border);
+	--text: var(--ac-site-light-text);
+	--muted: var(--ac-site-light-muted);
+	--accent: var(--ac-site-light-accent);
+	--accent-text: var(--ac-site-light-accent-text);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: var(--ac-site-dark-bg);
+		--surface: var(--ac-site-dark-surface);
+		--border: var(--ac-site-dark-border);
+		--text: var(--ac-site-dark-text);
+		--muted: var(--ac-site-dark-muted);
+		--accent: var(--ac-site-dark-accent);
+		--accent-text: var(--ac-site-dark-accent-text);
+	}
+}
+
+/* Omni の製品紹介は常に暗い画面 */
+.theme-omni {
+	--bg: var(--ac-omni-dark-bg);
+	--surface: var(--ac-omni-dark-surface);
+	--border: var(--ac-omni-dark-border);
+	--text: var(--ac-omni-dark-text);
+	--muted: var(--ac-omni-dark-muted);
+	--accent: var(--ac-omni-dark-accent);
+	--accent-text: var(--ac-omni-dark-accent-text);
+	--warm: var(--ac-omni-dark-warm);
+	color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: var(--font-sans);
+	font-size: 1rem;
+	line-height: var(--ac-site-line-height);
+	overflow-x: hidden;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+a {
+	color: var(--accent);
+}
+
+code {
+	font-family: var(--font-mono);
+	font-size: 0.92em;
+}
+
+.wrap {
+	width: min(var(--ac-site-content-width), 100% - 2rem);
+	margin-inline: auto;
+}
+
+/* ヘッダー */
+.site-header {
+	border-bottom: 1px solid var(--border);
+	background: color-mix(in srgb, var(--bg) 88%, transparent);
+	backdrop-filter: blur(8px);
+	position: sticky;
+	top: 0;
+	z-index: 10;
+}
+
+.site-header .wrap {
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+	min-height: 3.5rem;
+}
+
+.brand {
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	color: var(--text);
+	text-decoration: none;
+	margin-right: auto;
+}
+
+.site-nav {
+	display: flex;
+	gap: 1.25rem;
+	align-items: center;
+	font-size: 0.95rem;
+}
+
+@media (max-width: 40rem) {
+	.site-header .wrap {
+		flex-wrap: wrap;
+		gap: 0.5rem 1rem;
+		padding-block: 0.75rem;
+	}
+
+	.site-nav {
+		flex-wrap: wrap;
+		gap: 0.5rem 0.875rem;
+	}
+}
+
+.site-nav a {
+	color: var(--muted);
+	text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current='page'] {
+	color: var(--text);
+}
+
+.lang-switch {
+	border: 1px solid var(--border);
+	border-radius: var(--ac-site-radius-pill);
+	padding: 0.1rem 0.75rem;
+}
+
+/* フッター */
+.site-footer {
+	border-top: 1px solid var(--border);
+	color: var(--muted);
+	font-size: 0.875rem;
+	padding-block: 2rem;
+	margin-top: 5rem;
+}
+
+/* 共通の部品 */
+.kicker {
+	font-size: 0.8rem;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--accent);
+	margin: 0 0 0.75rem;
+}
+
+.lead {
+	color: var(--muted);
+	font-size: 1.125rem;
+	max-width: 42rem;
+}
+
+.button-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 2rem;
+}
+
+.button {
+	display: inline-block;
+	padding: 0.6rem 1.25rem;
+	border-radius: var(--ac-site-radius-button);
+	border: 1px solid var(--accent);
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.button.primary {
+	background: var(--accent);
+	color: var(--accent-text);
+}
+
+.button.secondary {
+	color: var(--accent);
+}
+
+.section {
+	padding-block: 4rem 0;
+}
+
+.section h2 {
+	font-size: clamp(1.5rem, 3vw, 2rem);
+	line-height: 1.3;
+	margin: 0 0 1.5rem;
+}
+
+.grid {
+	display: grid;
+	gap: 1.25rem;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+}
+
+.card {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--ac-site-radius-card);
+	padding: 1.5rem;
+}
+
+.card h3 {
+	margin: 0 0 0.5rem;
+	font-size: 1.1rem;
+	line-height: 1.4;
+}
+
+.card p {
+	margin: 0;
+	color: var(--muted);
+}
+
+.note {
+	color: var(--muted);
+	font-size: 0.9rem;
+}

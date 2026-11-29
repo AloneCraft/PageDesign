@@ -1,0 +1,187 @@
+/* 操作できる図の、共通の見た目。
+   元にした実物: Omni の Documentation/Shared/Interactive/ の図 11 個に共通する部分
+   (見本は radial-mapping-explorer)。図ごとに違う部分(並べ方、絵を描く面)は、図の側に書く。
+   色と形の値は tokens/tokens.css から取る。
+
+   明るい表示と暗い表示:
+   - 既定は明るい表示(今の図と同じ)。
+   - html に data-theme="dark" が付くと暗い表示、data-theme="light" なら明るい表示(frame.js の syncTheme が、埋め込み先に合わせて付ける)。
+   - data-theme が無いときは、利用者の機器の設定(prefers-color-scheme)に従う。
+   暗い表示の値は、まだどの図でも使われていない(tokens.json の basis を見る)。 */
+
+@import '../tokens/tokens.css';
+
+:root {
+	color-scheme: light;
+	--ink: var(--ac-interactive-light-ink);
+	--muted: var(--ac-interactive-light-muted);
+	--line: var(--ac-interactive-light-line);
+	--line-faint: var(--ac-interactive-light-line-faint);
+	--accent: var(--ac-interactive-light-accent);
+	--on-accent: var(--ac-interactive-light-on-accent);
+	--warm: var(--ac-interactive-light-warm);
+	--good: var(--ac-interactive-light-good);
+	--bg: var(--ac-interactive-light-bg);
+	--panel: var(--ac-interactive-light-panel);
+	--canvas: var(--ac-interactive-light-canvas);
+	--stage: var(--ac-interactive-light-stage);
+	--stage-ink: var(--ac-interactive-light-stage-ink);
+	--stage-label: var(--ac-interactive-light-stage-label);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		color-scheme: dark;
+		--ink: var(--ac-interactive-dark-ink);
+		--muted: var(--ac-interactive-dark-muted);
+		--line: var(--ac-interactive-dark-line);
+		--line-faint: var(--ac-interactive-dark-line-faint);
+		--accent: var(--ac-interactive-dark-accent);
+		--on-accent: var(--ac-interactive-dark-on-accent);
+		--warm: var(--ac-interactive-dark-warm);
+		--good: var(--ac-interactive-dark-good);
+		--bg: var(--ac-interactive-dark-bg);
+		--panel: var(--ac-interactive-dark-panel);
+		--canvas: var(--ac-interactive-dark-canvas);
+		--stage: var(--ac-interactive-dark-stage);
+		--stage-ink: var(--ac-interactive-dark-stage-ink);
+		--stage-label: var(--ac-interactive-dark-stage-label);
+	}
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--ink: var(--ac-interactive-dark-ink);
+	--muted: var(--ac-interactive-dark-muted);
+	--line: var(--ac-interactive-dark-line);
+	--line-faint: var(--ac-interactive-dark-line-faint);
+	--accent: var(--ac-interactive-dark-accent);
+	--on-accent: var(--ac-interactive-dark-on-accent);
+	--warm: var(--ac-interactive-dark-warm);
+	--good: var(--ac-interactive-dark-good);
+	--bg: var(--ac-interactive-dark-bg);
+	--panel: var(--ac-interactive-dark-panel);
+	--canvas: var(--ac-interactive-dark-canvas);
+	--stage: var(--ac-interactive-dark-stage);
+	--stage-ink: var(--ac-interactive-dark-stage-ink);
+	--stage-label: var(--ac-interactive-dark-stage-label);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	padding: var(--ac-interactive-body-padding);
+	font: var(--ac-interactive-font-size) / var(--ac-interactive-line-height) var(--ac-font-sans);
+	color: var(--ink);
+	background: var(--bg);
+}
+
+/* 題と、その下の 1 行の説明 */
+h1 {
+	font-size: var(--ac-interactive-font-size-title);
+	margin: 0 0 2px;
+}
+
+.sub {
+	color: var(--muted);
+	margin: 0 0 12px;
+	font-size: var(--ac-interactive-font-size-sub);
+}
+
+/* 上の行: 左に題、右に言語の切替ボタン */
+.top {
+	display: flex;
+	justify-content: space-between;
+	align-items: start;
+	gap: 12px;
+}
+
+button {
+	border: 1px solid var(--line);
+	background: var(--bg);
+	border-radius: var(--ac-interactive-radius-control);
+	padding: 3px 10px;
+	cursor: pointer;
+	font: inherit;
+	color: var(--ink);
+}
+
+/* 言語の切替ボタン */
+button.lang {
+	color: var(--muted);
+	white-space: nowrap;
+}
+
+/* 選んでいるボタン */
+button.on {
+	background: var(--accent);
+	color: var(--on-accent);
+	border-color: var(--accent);
+}
+
+/* 操作の欄(スライダーなど) */
+.controls {
+	background: var(--panel);
+	border-radius: var(--ac-interactive-radius-panel);
+	padding: var(--ac-interactive-panel-padding);
+}
+
+.controls label {
+	display: block;
+	font-weight: 600;
+}
+
+.controls output {
+	float: right;
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
+}
+
+.controls small {
+	display: block;
+	color: var(--muted);
+	font-weight: 400;
+}
+
+input[type='range'] {
+	width: 100%;
+	margin: 6px 0 2px;
+	accent-color: var(--accent);
+}
+
+/* 数値の表 */
+table {
+	border-collapse: collapse;
+	width: 100%;
+	font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+	text-align: left;
+	padding: 3px 6px;
+	border-bottom: 1px solid var(--line);
+	vertical-align: top;
+}
+
+th {
+	font-weight: 600;
+	color: var(--muted);
+	font-size: var(--ac-interactive-font-size-note);
+}
+
+td.num,
+th.num {
+	text-align: right;
+	white-space: nowrap;
+}
+
+/* 図の下の注(計算が実装と同じ式か、説明用の式か、など) */
+.note {
+	color: var(--muted);
+	font-size: var(--ac-interactive-font-size-note);
+	margin-top: 10px;
+}

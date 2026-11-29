@@ -1,0 +1,2 @@
+# 改行は LF にそろえる(tokens.css が、どの機器で作っても同じ中身になるようにする)。
+* text=auto eol=lf
